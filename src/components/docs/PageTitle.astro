@@ -1,20 +1,33 @@
 ---
 import PageTitle from '@astrojs/starlight/components/PageTitle.astro';
 import manifest from '../../data/docs-versions.json';
+import { isMain, lineLabel, lineOf, unreleasedLabel } from '../../lib/docs';
 const id = Astro.locals.starlightRoute.entry.id;
-const version = manifest.versions.find(v => id.startsWith(`docs/${v.line}/`) || id === `docs/${v.line}`);
+const version = lineOf(id);
 const slug = id.replace(`docs/${version?.line}`, '').replace(/^\//, '').replace(/\/index$/, '');
+const main = version && isMain(version);
+const source = version && `https://github.com/discobox-ai/discobox/tree/${version.commit}`;
 ---
 <PageTitle />
 {version && <>
-<p class="release" data-pagefind-filter={`version:${version.line}`}>
-  {version.line} · {version.status} · {version.version}
-  {' '}(<a href={`https://github.com/discobox-ai/discobox/tree/${version.commit}`}>{version.commit.slice(0, 12)}</a>)
-</p>
-{!version.tag && <p>Unreleased source snapshot: no published installer tag matches this revision. Stable and edge installers may provide a different CLI.</p>}
+{/* The banner labels every main page; indexed, it would open every search
+    excerpt. The filter sits outside it, on an element Pagefind reads. */}
+{main ? (
+  <span data-pagefind-filter={`version:${version.line}`}></span>
+  <p class="unreleased" role="note" data-pagefind-ignore>
+    <strong><a href={source}>{unreleasedLabel(version)}</a></strong>
+    <span>These pages describe discobox's main branch at that commit, ahead of any release: what you installed may behave differently. <a href={`/docs/${manifest.currentStable || manifest.defaultVersion}/`}>The released manual</a> describes it.</span>
+  </p>
+) : (
+  <p class="release" data-pagefind-filter={`version:${version.line}`}>
+    {version.line} · {version.status} · {version.version}
+    {' '}(<a href={source}>{version.commit.slice(0, 12)}</a>)
+  </p>
+)}
+{!version.tag && !main && <p>Unreleased source snapshot: no published installer tag matches this revision. Stable and edge installers may provide a different CLI.</p>}
 <label>Documentation version
   <select id="docs-version" aria-label="Documentation version">
-    {manifest.versions.map(v => <option selected={v.line === version.line} value={`/docs/${v.line}/${v.files.some(f => f.slug === slug) && slug ? slug + '/' : ''}`}>{v.line} · {v.status}</option>)}
+    {manifest.versions.map(v => <option selected={v.line === version.line} value={`/docs/${v.line}/${v.files.some(f => f.slug === slug) && slug ? slug + '/' : ''}`}>{lineLabel(v)}</option>)}
   </select>
 </label>
 <details><summary>Source and license</summary>
@@ -31,6 +44,10 @@ const slug = id.replace(`docs/${version?.line}`, '').replace(/^\//, '').replace(
 <style>
   .release { font-size: 0.9rem; color: var(--sl-color-gray-2); }
   a { color: var(--sl-color-text-accent); }
+  /* Unreleased is an in-between state: the language's gold band. */
+  .unreleased { display: grid; gap: .3rem; margin-top: 1rem; padding: .6rem .8rem; border-radius: var(--radius-row); background: var(--gold); color: var(--on-gold); font-size: .9rem; }
+  .unreleased a { color: inherit; }
+  .unreleased strong { font-family: var(--font-mono); }
   details { margin-top: 1rem; font-size: .85rem; }
   select { padding: .3rem; margin-inline-start: .5rem; color: var(--sl-color-white); background: var(--sl-color-black); }
 </style>

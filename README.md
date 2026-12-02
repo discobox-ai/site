@@ -220,20 +220,58 @@ to be deleted in the dashboard.
 
 The public manual lives at `/docs/`, which redirects to the current stable
 line (`currentStable` in `src/data/docs-versions.json`), today v0.19 under
-`/docs/v0.19/`.
+`/docs/v0.19/`. `/docs/main/` is a snapshot of discobox's main branch: it is
+labelled unreleased with its commit, never indexed, left out of the sitemap,
+and searched only when the reader picks its scope.
 The product repository owns the prose and generated CLI reference; edit links
 on imported pages point to the pinned upstream source.
 
-To refresh a snapshot, review the upstream `docs/public` changes and update
-its commit/tag/status in `src/data/docs-versions.json`. In a clean product
-checkout at that commit, run `go tool task docs:generate` and `docs:check`,
-commit any generated updates upstream, then pin that resulting clean revision.
-Run `pnpm import:docs /path/to/discobox v0.19` here, review the import and
-manifest, and open a PR. Normal site builds use only committed inputs.
+The `Docs import` workflow (`.github/workflows/docs-import.yml`) keeps the
+snapshots current and commits them to `main` without a PR; they reach
+production with the next move of `prod`:
 
-`pnpm check:docs` validates snapshot hashes and metadata. `pnpm build` also
-validates built manual links/anchors, canonical URLs, search metadata and
-index output. `SITE_PREVIEW=true pnpm build` checks preview indexing rules.
+- **Release lines**: hourly, and when discobox's release workflow sends a
+  `discobox-release` `repository_dispatch`, it reads discobox's latest stable
+  release. A newer patch of the current line updates that line. A new minor
+  line copies the current line's page mapping, becomes `currentStable`, and
+  leaves the previous line published with its label.
+- **Main line**: daily, it imports discobox `main` when its public pages
+  changed.
+
+An import publishes nothing, and opens one issue saying why, when the
+upstream page set differs from the line's mapping, a link is unmapped,
+upstream `docs:check` fails, a stable line's pages read as prerelease
+documentation, or the site's checks fail. The issue closes when a later run
+succeeds. Run it by hand from the Actions tab (`workflow_dispatch`).
+
+It needs, set up by the owner: a GitHub App with `contents: write` on this
+repository only, the one bypass actor on `main`'s protection, with its id in
+the `DOCS_IMPORT_APP_ID` variable and its private key in the
+`DOCS_IMPORT_APP_PRIVATE_KEY` secret; and a credential in discobox that sends
+the dispatch.
+
+The same import runs in a terminal, from a clean discobox checkout with Go:
+
+```bash
+pnpm docs:plan release                                 # what the latest release would import
+pnpm docs:update /path/to/discobox release v0.19.5     # checkout at that tag
+pnpm docs:update /path/to/discobox main                # checkout at a main commit
+```
+
+What stays a reviewed PR into `main`: a page added, removed or renamed
+upstream (map it in the line's `files`, with a title and slug, then
+`pnpm import:docs /path/to/discobox LINE` at the line's pinned commit), a
+backport to an older line, a line's support status, and the importer itself.
+For the manual path, set the line's `version`, `tag` and `commit` in
+`src/data/docs-versions.json`, run `pnpm import:docs /path/to/discobox LINE`
+in a clean checkout at that commit, and open a PR. Normal site builds use only
+committed inputs.
+
+`pnpm check:docs` validates snapshot hashes and metadata, and that no stable
+line's pages call themselves prerelease. `pnpm build` also
+validates built manual links/anchors, canonical URLs, search metadata,
+the main line's labels, noindex and sitemap omission, and index output.
+`SITE_PREVIEW=true pnpm build` checks preview indexing rules.
 `pnpm test:docs-header` drives the built docs in Chromium at 320, 360, 375 and 414 px
 and checks the header stays one row; it needs a browser, so it runs in CI
 after the build rather than inside it (`playwright-core install --only-shell
