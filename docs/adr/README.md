@@ -9,4 +9,5 @@ owner accepts them; an implementation records acceptance after owner merge.
 |---|---|---|
 | [0001](0001-docs-and-blog.md) | Docs and blog on discobox.ai | Accepted |
 | [0002](0002-main-docs-line.md) | Main documentation line | Proposed |
+| [26-12-02-434](26-12-02-434-release-docs-auto-import.md) | A discobox release's docs are imported and committed to main automatically | Proposed |
 <!-- /repostd:adr-index -->
