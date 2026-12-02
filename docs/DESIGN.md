@@ -1,13 +1,15 @@
 # Public documentation
 
-ADR 0001 governs docs ownership and publishing. Site layouts and presentation
-live here; public manuals and command definitions live in discobox. The blog
-is separate work (#3).
+ADR 0001 governs docs ownership and publishing, ADR 0002 the main line, and
+ADR 26-12-02-434 the automatic import. Site layouts and presentation live
+here; public manuals and command definitions live in discobox. The blog is
+separate work (#3).
 
 `src/data/docs-versions.json` pins each minor line to a full upstream commit,
 records an explicit public-file mapping, content hashes, exporter identity,
-release status and optional exact tag. A main snapshot has `tag: null` and
-must stay prerelease. `currentStable` names the line `/docs/` redirects to,
+release status and optional exact tag. The `main` line has `tag: null`,
+`branch: main`, stays prerelease, and can be neither `currentStable` nor
+`defaultVersion`. `currentStable` names the line `/docs/` redirects to,
 and only a line imported at a stable release tag may hold it. The redirect is
 a real HTTP 302: the build appends `/docs` and `/docs/` rules for it to the
 `_redirects` copied from `public/` (`src/integrations/docs-redirect.mjs`), and
@@ -26,7 +28,13 @@ the new version. A patch keeps the line's status and URLs.
 runs upstream `go tool task docs:check`, copies only the allowlisted pages,
 rewrites relative manual links, and copies the Apache license and notice.
 It never imports ADRs. Missing sources and unresolved relative links/assets
-fail. New assets must be deliberately added to the importer; the current
+fail. `scripts/docs-manifest.mjs` holds the manifest's rules and the
+automatic import's decisions as pure functions; `import-docs.mjs --update`
+pins a release or a main commit with them, fails when the checkout's
+`docs/public/*.md` differ from the line's mapping, and imports. A main refresh
+whose sources are unchanged writes nothing, since its edit links carry the
+commit. `--check` also fails a stable line whose pages read as prerelease
+documentation. New assets must be deliberately added to the importer; the current
 manual contains none. Imports rewrite links and add presentation frontmatter;
 they do not author or alter product instructions. Re-run the upstream
 `docs:generate` task before committing product command changes.
@@ -34,7 +42,16 @@ they do not author or alter product instructions. Re-run the upstream
 Normal builds do not use a product checkout or network. They validate hashes
 and version metadata, then check built manual routes, internal links and
 anchors, canonical URLs, version filters, search output and preview noindex.
-The snapshot is restored by reverting its import commit. New minor versions
+The `Docs import` workflow runs four jobs that share no credential.
+`plan` reads public state only and picks the tag or commit. `import` checks
+out discobox, runs its `docs:check` and the site's checks with `contents:
+read` and no secrets, and hands on a patch. `publish` never runs discobox: it
+applies the patch on the same `main` commit, refuses it unless it pins what
+`plan` chose and touches one line's entry, pages and attribution only
+(`docs-workflow.mjs publish-check`), rebuilds, and pushes a fast-forward as
+the docs-import App. `report`, with `issues: write` only, keeps one issue per
+target open while it fails. The snapshot is restored by reverting its import
+commit. New minor versions
 add entries, preserving previously published minor URLs and support labels.
 
 Content IDs explicitly preserve periods: Starlight's default slugification

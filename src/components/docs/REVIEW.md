@@ -21,3 +21,7 @@
   (`7.5vh auto auto`), not centred, because results grow it and a vertically
   centred dialog moves the input as the reader types. `pnpm test:docs-header`
   checks its position at every width, and that the input stays put.
+- Keep the main line out of every default: the all-versions search list
+  (`releasedLines`), the default search scope on a main page, the sitemap and
+  the index. `scripts/check-docs-build.mjs` asserts each; a new search or
+  listing that reads `manifest.versions` directly brings main back in.
