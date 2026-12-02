@@ -1,8 +1,12 @@
 # 0001 — Docs and blog on discobox.ai
 
-- **Status**: Accepted
+- **Status**: Accepted (two import rules superseded by
+  [26-12-02-434](26-12-02-434-release-docs-auto-import.md))
 - **Date**: 2026-11-04
 - Accepted by the owner by merging #5, 2026-11-04
+- Superseded in part by 26-12-02-434: that automation "still produce a
+  reviewed PR", and that the versions manifest is not inferred "from a live
+  release API"
 - Scope: [site #2](https://github.com/discobox-ai/site/issues/2) and
   [site #3](https://github.com/discobox-ai/site/issues/3), for v0.19
 
