@@ -1,7 +1,8 @@
 # 26-12-02-434 — A discobox release's docs are imported and committed to main automatically
 
-- **Status**: Proposed
+- **Status**: Accepted
 - **Date**: 2026-12-02
+- Accepted by the owner by merging #57, 2026-12-02
 - Scope: [site #44](https://github.com/discobox-ai/site/issues/44); the
   import path of [site #33](https://github.com/discobox-ai/site/issues/33)
 - Supersedes in part: [0001](0001-docs-and-blog.md), the rule that future

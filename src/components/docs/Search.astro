@@ -1,10 +1,15 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
 import manifest from '../../data/docs-versions.json';
-const id = Astro.locals.starlightRoute.entry.id;
-const version = manifest.versions.find(v => id.startsWith(`docs/${v.line}/`) || id === `docs/${v.line}`)?.line || manifest.defaultVersion;
+import { isMain, lineLabel, lineOf, mainLine, releasedLines, unreleasedLabel } from '../../lib/docs';
+// Search covers the released lines. On a main page it still starts on the
+// default line: main is searched only when the reader picks its scope.
+const current = lineOf(Astro.locals.starlightRoute.entry.id);
+const version = current && !isMain(current) ? current.line : manifest.defaultVersion;
+const main = manifest.versions.find(isMain);
+const labels = Object.fromEntries(manifest.versions.map((v) => [v.line, isMain(v) ? unreleasedLabel(v) : v.line]));
 ---
-<docs-search data-version={version} data-versions={JSON.stringify(manifest.versions.map(v => v.line))}>
+<docs-search data-version={version} data-versions={JSON.stringify(releasedLines.map(v => v.line))} data-labels={JSON.stringify(labels)}>
   <button type="button" class="open-search" aria-label="Search docs" aria-keyshortcuts="Control+K">
     <span class="search-icon"><Icon name="magnifier" /></span>
     <span class="search-label" aria-hidden="true">Search docs</span>
@@ -14,7 +19,13 @@ const version = manifest.versions.find(v => id.startsWith(`docs/${v.line}/`) || 
     <button type="button" class="close-search">Close</button>
     <label for="docs-query">Search documentation</label>
     <input id="docs-query" type="search" autocomplete="off" />
-    <label><input class="all-versions" type="checkbox" /> Search all versions</label>
+    <label>Search in
+      <select class="scope">
+        <option value="line">{version}</option>
+        <option value="all">All released versions</option>
+        {main && <option value={mainLine}>{lineLabel(main)}</option>}
+      </select>
+    </label>
     <p class="status" aria-live="polite"></p>
     <ul class="results"></ul>
   </dialog>
@@ -24,7 +35,8 @@ const version = manifest.versions.find(v => id.startsWith(`docs/${v.line}/`) || 
     connectedCallback() {
       const dialog = this.querySelector('dialog')!;
       const input = this.querySelector<HTMLInputElement>('#docs-query')!;
-      const all = this.querySelector<HTMLInputElement>('.all-versions')!;
+      const scope = this.querySelector<HTMLSelectElement>('.scope')!;
+      const labels: Record<string, string> = JSON.parse(this.dataset.labels!);
       const results = this.querySelector('.results')!;
       const status = this.querySelector('.status')!;
       let request = 0;
@@ -43,26 +55,27 @@ const version = manifest.versions.find(v => id.startsWith(`docs/${v.line}/`) || 
         try {
           const path = '/pagefind/pagefind.js';
           const pagefind = await import(/* @vite-ignore */ path);
-          const response = await pagefind.search(input.value, { filters: { version: all.checked ? { any: JSON.parse(this.dataset.versions!) } : this.dataset.version } });
+          const version = scope.value === 'all' ? { any: JSON.parse(this.dataset.versions!) } : scope.value === 'line' ? this.dataset.version : scope.value;
+          const response = await pagefind.search(input.value, { filters: { version } });
           const pages = await Promise.all(response.results.slice(0, 20).map((r: { data: () => Promise<any> }) => r.data()));
           if (current !== request) return;
-          status.textContent = `${response.results.length} results${all.checked ? ' across all versions' : ' in ' + this.dataset.version}`;
+          status.textContent = `${response.results.length} results${scope.value === 'all' ? ' across all released versions' : ' in ' + labels[scope.value === 'line' ? this.dataset.version! : scope.value]}`;
           for (const page of pages) {
             const li = document.createElement('li');
             const link = document.createElement('a'); link.href = page.url;
-            link.textContent = `${page.meta.title} · ${page.filters.version?.join(', ') || this.dataset.version}`;
+            link.textContent = `${page.meta.title} · ${(page.filters.version as string[] | undefined)?.map(v => labels[v] ?? v).join(', ') || this.dataset.version}`;
             const excerpt = document.createElement('p'); excerpt.textContent = page.excerpt.replace(/<[^>]*>/g, '');
             li.append(link, excerpt); results.append(li);
           }
         } catch { if (current === request) status.textContent = 'Search is available in the production build. Please try again after loading the published site.'; }
       };
-      input.addEventListener('input', search); all.addEventListener('change', search);
+      input.addEventListener('input', search); scope.addEventListener('change', search);
     }
   }
   customElements.define('docs-search', DocsSearch);
 </script>
 <style>
-  button, input { font: inherit; color: var(--sl-color-white); background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-gray-3); border-radius: .3rem; padding: .4rem .7rem; }
+  button, input, select { font: inherit; color: var(--sl-color-white); background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-gray-3); border-radius: .3rem; padding: .4rem .7rem; }
   button { cursor: pointer; }
   /* Starlight's reset zeroes every margin, which drops the `margin: auto`
      that centres a modal dialog in the viewport. Centre it horizontally, but

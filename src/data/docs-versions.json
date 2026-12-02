@@ -75,6 +75,89 @@
           "outputHash": "e113d5ee7b02c16ef7bbaad7e64b50bf66762b233df38edef0f8ed7fc64658dc"
         }
       ]
+    },
+    {
+      "line": "main",
+      "version": "main",
+      "tag": null,
+      "branch": "main",
+      "commit": "299c0ea1c6251e83405de80ad16d92de909a284f",
+      "status": "prerelease",
+      "generator": {
+        "command": "go tool task docs:generate",
+        "check": "go tool task docs:check",
+        "version": "discobox-docs v1"
+      },
+      "files": [
+        {
+          "source": "docs/public/index.md",
+          "output": "src/content/docs/docs/main/index.md",
+          "slug": "",
+          "title": "Discobox main manual",
+          "sourceHash": "823d3ad47a334ba3f559a242055fa51a110d63d995a9d29448a09d2a3ca822b4",
+          "outputHash": "d34e2d76270b3bff3c1ac39be3151c5ce58ea17e5c372738533e47013f690280"
+        },
+        {
+          "source": "docs/public/getting-started.md",
+          "output": "src/content/docs/docs/main/getting-started.md",
+          "slug": "getting-started",
+          "title": "Getting started",
+          "sourceHash": "bf9a5aec6a5984133ab9d4e33ecf7b801352f6adae3c9494efcd0f0265b41d6b",
+          "outputHash": "1f0f355443f2271a7dc002f94712f58d089d7973fafaad768f6b643abbd6ca31"
+        },
+        {
+          "source": "docs/public/repository-scripts.md",
+          "output": "src/content/docs/docs/main/repository-scripts.md",
+          "slug": "repository-scripts",
+          "title": "Repository startup scripts",
+          "sourceHash": "78d746c71a9d9177249e5c326dac674df372a0941c820200f6c320f5b807448a",
+          "outputHash": "ca918f3ff275896decb8a2215a5c8a0ff376368f9aebcd03591c192daed2597e"
+        },
+        {
+          "source": "docs/public/concepts.md",
+          "output": "src/content/docs/docs/main/concepts.md",
+          "slug": "concepts",
+          "title": "Concepts",
+          "sourceHash": "e01154970b64035449548277f9eb4e998fa6e579cd0abc105e704d66ef6e23db",
+          "outputHash": "e271c34963df2322a5dae41f1ac3c564512e0282ede15450854240b90c42d282"
+        },
+        {
+          "source": "docs/public/boxd.md",
+          "output": "src/content/docs/docs/main/boxd.md",
+          "slug": "boxd",
+          "title": "Running boxes on boxd",
+          "sourceHash": "b2206ba7a1ed3b3f113cc25b21d35dfd68a77f47885a4eef99ed34840b1edd46",
+          "outputHash": "1e70b88f48961059ad5150a16620d5c90b88583d84f9f4a1b30414b2ade7373a"
+        },
+        {
+          "source": "docs/public/console.md",
+          "output": "src/content/docs/docs/main/console.md",
+          "slug": "console",
+          "title": "Console guide",
+          "sourceHash": "153fca7da378cd8e15ad0d8c2a9c446143062638794ab6c26523810e6e5ed5cc",
+          "outputHash": "7b5055440c564ac04c97544fdc497ea1c97c116808c7ba8de70c39b40d96b15d"
+        },
+        {
+          "source": "docs/public/cli.md",
+          "output": "src/content/docs/docs/main/cli.md",
+          "slug": "cli",
+          "title": "CLI reference",
+          "sourceHash": "de39ed2df68993ef73a616763a18881b0afe16465fdfa77263921d7af8e82145",
+          "outputHash": "562ab4997b440f6a972ebedf70fd0433247962f71dac4d619b8a87ecc87ef46d"
+        }
+      ],
+      "attribution": [
+        {
+          "source": "LICENSE",
+          "output": "public/docs-attribution/main/LICENSE",
+          "outputHash": "b894d16e529a43240126c03e481ea4c735c0c665e5f4eff8835f82dee0b5a0b8"
+        },
+        {
+          "source": "NOTICE",
+          "output": "public/docs-attribution/main/NOTICE",
+          "outputHash": "e113d5ee7b02c16ef7bbaad7e64b50bf66762b233df38edef0f8ed7fc64658dc"
+        }
+      ]
     }
   ]
 }

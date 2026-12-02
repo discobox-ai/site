@@ -1,0 +1,208 @@
+# Imports discobox's docs into the versioned manual and commits them to main
+# without a PR (ADR 26-12-02-434; the main line, ADR 0002 as amended). Each
+# step is a package.json script, which runs the same way in a terminal. Jobs
+# use pnpm/setup directly, not ./.github/actions/pnpm: a step inside a
+# composite action cannot set the outputs plan hands on.
+#
+#   plan     reads public state only: discobox's latest stable release, or
+#            its main branch. Nothing newer: the run ends here.
+#   import   runs discobox code (its docs:check) with no write access and no
+#            secrets, and hands on only a patch.
+#   publish  never runs discobox code. It re-checks the patch, rebuilds the
+#            site without upstream code, and pushes it to main as the docs
+#            import App, the one credential that can.
+#   report   opens or updates one issue when a run fails, and closes it when a
+#            later run succeeds.
+#
+# Owner setup: the App (contents: write on this repository only, the one
+# bypass actor on main's protection), its id in the DOCS_IMPORT_APP_ID variable
+# and its key in the DOCS_IMPORT_APP_PRIVATE_KEY secret. discobox's release
+# workflow sends the repository_dispatch.
+name: Docs import
+
+on:
+  # discobox's release workflow, once it marks a release latest. The payload
+  # is never read: plan asks GitHub what the latest release is.
+  repository_dispatch:
+    types: [discobox-release]
+  schedule:
+    # The release lines, hourly, for a dispatch that was never sent or failed.
+    - cron: '23 * * * *'
+    # The main line, daily.
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: What to import
+        type: choice
+        options: [release, main]
+        default: release
+
+permissions:
+  contents: read
+
+env:
+  DOCS_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.target || (github.event.schedule == '41 4 * * *' && 'main' || 'release') }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  plan:
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 10
+    outputs:
+      action: ${{ steps.plan.outputs.action }}
+      tag: ${{ steps.plan.outputs.tag }}
+      commit: ${{ steps.plan.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@fbda4c85fc2e1e08721cd8763afea8f48d60f024 # v3.0.0
+        with:
+          cache: true
+      - id: plan
+        run: pnpm run docs:plan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  import:
+    needs: plan
+    if: needs.plan.outputs.action != 'none'
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 30
+    # It runs discobox code: it can read, and nothing else.
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
+      failed-step: ${{ steps.update.outcome == 'failure' && 'update' || steps.patch.outcome == 'failure' && 'patch' || steps.check-docs.outcome == 'failure' && 'check-docs' || steps.check.outcome == 'failure' && 'check' || steps.test.outcome == 'failure' && 'test' || steps.build.outcome == 'failure' && 'build' || 'import' }}
+    env:
+      DOCS_TAG: ${{ needs.plan.outputs.tag }}
+      DOCS_CHECKOUT: upstream
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The site's own dependencies, installed before any discobox code runs.
+      # No cache: one saved after discobox's code ran would be restored by the
+      # jobs that hold credentials.
+      - uses: pnpm/setup@fbda4c85fc2e1e08721cd8763afea8f48d60f024 # v3.0.0
+        with:
+          cache: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: discobox-ai/discobox
+          ref: ${{ env.DOCS_TARGET == 'main' && needs.plan.outputs.commit || format('refs/tags/{0}', needs.plan.outputs.tag) }}
+          path: upstream
+          persist-credentials: false
+      # discobox's docs:check is a Go program of discobox's.
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: upstream/go.mod
+          cache: false
+      - id: update
+        run: pnpm run docs:update
+      # Hands on the patch and deletes the discobox checkout: the site's checks
+      # below run without it.
+      - id: patch
+        run: pnpm run docs:patch
+        env:
+          DOCS_PATCH: ${{ runner.temp }}/docs-import.patch
+      - id: check-docs
+        if: steps.patch.outputs.changed == 'true'
+        run: pnpm run check:docs
+      - id: check
+        if: steps.patch.outputs.changed == 'true'
+        run: pnpm run check
+      - id: test
+        if: steps.patch.outputs.changed == 'true'
+        run: pnpm run test
+      - id: build
+        if: steps.patch.outputs.changed == 'true'
+        run: pnpm run build
+        env:
+          SITE_PREVIEW: true
+      - if: steps.patch.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-import-patch
+          path: ${{ runner.temp }}/docs-import.patch
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [plan, import]
+    if: needs.import.outputs.changed == 'true'
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 30
+    # One publish at a time: a second one finds main moved and leaves the
+    # import to the next run.
+    concurrency:
+      group: docs-import-publish
+      cancel-in-progress: false
+    outputs:
+      failed-step: ${{ steps.publish-check.outcome == 'failure' && 'publish-check' || steps.publish-build.outcome == 'failure' && 'publish-build' || (steps.token.outcome == 'failure' || steps.push.outcome == 'failure') && 'push' || 'publish' }}
+    env:
+      DOCS_TAG: ${{ needs.plan.outputs.tag }}
+      DOCS_COMMIT: ${{ needs.plan.outputs.commit }}
+    steps:
+      # The main commit the import was made against, and the site's own code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs-import-patch
+          path: ${{ runner.temp }}/patch
+      # No cache: this job mints the write credential, so it installs from the
+      # lockfile alone.
+      - uses: pnpm/setup@fbda4c85fc2e1e08721cd8763afea8f48d60f024 # v3.0.0
+        with:
+          cache: false
+      # Applies the patch, which must pin what plan chose and touch one
+      # line's entry, pages and attribution only.
+      - id: publish-check
+        run: pnpm run docs:publish-check
+        env:
+          DOCS_BASE: ${{ github.sha }}
+          DOCS_PATCH: ${{ runner.temp }}/patch/docs-import.patch
+      # The import job's checks ran beside discobox code; this runs without it.
+      - id: publish-build
+        run: pnpm run build
+        env:
+          SITE_PREVIEW: true
+      # The one credential that can write main, minted after every check.
+      - id: token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.DOCS_IMPORT_APP_ID }}
+          private-key: ${{ secrets.DOCS_IMPORT_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - id: push
+        run: pnpm run docs:push
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          APP_SLUG: ${{ steps.token.outputs.app-slug }}
+
+  report:
+    needs: [plan, import, publish]
+    if: always() && !cancelled()
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 10
+    # It runs no import code: it reads which job failed and writes one issue.
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@fbda4c85fc2e1e08721cd8763afea8f48d60f024 # v3.0.0
+        with:
+          cache: true
+      - run: pnpm run docs:report
+        env:
+          RESULT: ${{ (needs.plan.result == 'failure' || needs.import.result == 'failure' || needs.publish.result == 'failure') && 'failure' || 'success' }}
+          # The failed job's own step: a job's failed-step is meaningful only when
+          # that job failed.
+          STEP: ${{ needs.plan.result == 'failure' && 'plan' || needs.import.result == 'failure' && needs.import.outputs.failed-step || needs.publish.result == 'failure' && needs.publish.outputs.failed-step || '' }}
+          DOCS_TAG: ${{ needs.plan.outputs.tag }}
+          GITHUB_TOKEN: ${{ github.token }}

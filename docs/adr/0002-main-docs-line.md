@@ -1,7 +1,9 @@
 # 0002 — Main documentation line
 
-- **Status**: Proposed
+- **Status**: Accepted (publication path amended by
+  [26-12-02-434](26-12-02-434-release-docs-auto-import.md))
 - **Date**: 2026-11-04
+- Accepted by the owner by merging #8, 2026-11-04
 - Scope: [site #7](https://github.com/discobox-ai/site/issues/7)
 - Amends: [ADR 0001: Docs and blog on discobox.ai](https://github.com/discobox-ai/site/blob/9f2853d57f2fa73d3dd0341bfe7108fe5fc8593c/docs/adr/0001-docs-and-blog.md)
 
@@ -44,6 +46,27 @@ Normal site builds, including fork PR builds, consume only committed content
 and metadata. They neither fetch upstream docs nor execute upstream product
 code or the reference generator. A failed import leaves the published
 snapshot at its last reviewed revision; it must not publish partial output.
+
+> **Amended by [26-12-02-434](26-12-02-434-release-docs-auto-import.md):** a
+> refresh is not a PR. The release lines' `docs-import` workflow and importer
+> refresh this line too, on a schedule, and its publish job commits a checked
+> snapshot to `main` without review; production gets it when a person moves
+> `prod`. This replaces, wherever this record says it:
+>
+> - the refresh PR into `preview`, its review, and promotion from `preview`
+>   (the next three paragraphs, and the refresh bullet of Delivery and
+>   acceptance, which reads: a refresh commits one checked import to `main`,
+>   and unchanged inputs commit nothing);
+> - "Patch releases continue refreshing ... via reviewed imports": a newer
+>   patch of the current stable line imports automatically too, and only a
+>   backport to an older line stays a reviewed PR;
+> - the open auto-merge question and "human review is required" under
+>   Consequences: settled, there is no PR to merge;
+> - "This record remains **Proposed**": the owner accepted it by merging #8.
+>
+> The isolated import job, the separately credentialed publish job that runs
+> no upstream code, the path allowlist and "no content change, no commit"
+> stand.
 
 Replace ADR 0001's deferral of automatic imports **for this main line only**
 with a scheduled trusted workflow in this repository. The workflow definition

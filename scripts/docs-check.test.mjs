@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 const script = resolve('scripts/import-docs.mjs')
-function check(change = () => {}, content = 'manual') {
+function check(change = () => {}, content = 'manual', hashed = 'manual') {
   const directory = mkdtempSync(join(tmpdir(), 'site-docs-check-'))
   try {
     const page = 'src/content/docs/docs/v0.19/index.md'
@@ -28,7 +28,7 @@ function check(change = () => {}, content = 'manual') {
               source: 'docs/public/index.md',
               output: page,
               slug: '',
-              outputHash: createHash('sha256').update('manual').digest('hex'),
+              outputHash: createHash('sha256').update(hashed).digest('hex'),
             },
           ],
         },
@@ -59,4 +59,13 @@ test('displayed version cannot disagree with release provenance', () => {
 })
 test('edited imported content fails its consistency check', () => {
   assert.notEqual(check(() => {}, 'edited manual').status, 0)
+})
+test('a stable line whose pages read as prerelease fails; a prerelease line may', () => {
+  const page = 'This is the **v0.19 prerelease** manual.'
+  assert.notEqual(check(() => {}, page, page).status, 0)
+  const prerelease = (m) => {
+    m.currentStable = null
+    m.versions[0].status = 'prerelease'
+  }
+  assert.equal(check(prerelease, page, page).status, 0)
 })

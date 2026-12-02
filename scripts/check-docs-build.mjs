@@ -7,7 +7,10 @@ const read = (path) => {
   if (!documents.has(path)) documents.set(path, parseHTML(readFileSync(path, 'utf8')).document)
   return documents.get(path)
 }
+const sitemap = existsSync('dist/sitemap-0.xml') ? readFileSync('dist/sitemap-0.xml', 'utf8') : ''
+const released = manifest.versions.filter((v) => v.line !== 'main').map((v) => v.line)
 for (const version of manifest.versions) {
+  const main = version.line === 'main'
   for (const file of version.files) {
     const url = `/docs/${version.line}/${file.slug ? file.slug + '/' : ''}`
     const path = `dist${url}index.html`
@@ -24,13 +27,40 @@ for (const version of manifest.versions) {
         ?.includes(`version:${version.line}`)
     )
       throw Error(`Missing version search filter: ${url}`)
+    const noindex = !!document.querySelector('meta[name=robots][content*="noindex"]')
+    if (process.env.SITE_PREVIEW === 'true' && !noindex) throw Error(`Preview indexable: ${url}`)
+    // The main line is unreleased: never indexed, never in the sitemap, out of
+    // default and all-versions search, and labelled with its commit (ADR 0002).
+    if (main) {
+      if (!noindex) throw Error(`Main page indexable: ${url}`)
+      if (sitemap.includes(`https://discobox.ai${url}<`))
+        throw Error(`Main page in sitemap: ${url}`)
+      const banner = document.querySelector('.unreleased')?.textContent ?? ''
+      if (!banner.includes(`unreleased — main @ ${version.commit.slice(0, 12)}`))
+        throw Error(`Main page without its unreleased banner: ${url}`)
+    } else {
+      if (process.env.SITE_PREVIEW !== 'true' && noindex)
+        throw Error(`Release page noindex: ${url}`)
+      if (!sitemap.includes(`<loc>https://discobox.ai${url}</loc>`))
+        throw Error(`Release page missing from sitemap: ${url}`)
+    }
+    const search = document.querySelector('docs-search')
     if (
-      process.env.SITE_PREVIEW === 'true' &&
-      !document.querySelector('meta[name=robots][content*="noindex"]')
+      search?.getAttribute('data-versions') !== JSON.stringify(released) ||
+      search.getAttribute('data-version') !== (main ? manifest.defaultVersion : version.line)
     )
-      throw Error(`Preview indexable: ${url}`)
+      throw Error(`Default search scope is not the released lines: ${url}`)
+    if (
+      document
+        .querySelector('#docs-version option[selected]')
+        ?.textContent?.startsWith(version.line) !== true
+    )
+      throw Error(`Version picker does not select ${version.line}: ${url}`)
     for (const element of document.querySelectorAll('a[href], img[src]')) {
       const href = element.getAttribute('href') || element.getAttribute('src')
+      // An href that is not a URL (upstream text such as http://127.0.0.1:PORT,
+      // autolinked) cannot point into this site.
+      if (!URL.canParse(href, `https://discobox.ai${url}`)) continue
       const target = new URL(href, `https://discobox.ai${url}`)
       if (target.origin !== 'https://discobox.ai') continue
       const direct = resolve('dist', '.' + decodeURIComponent(target.pathname))
@@ -82,5 +112,5 @@ for (const path of ['dist/index.html', 'dist/architecture/index.html']) {
     throw Error(`Marketing page enters docs search: ${path}`)
 }
 console.log(
-  'Built docs redirect, routes, links, anchors, canonicals, search metadata and preview indexing verified',
+  'Built docs redirect, routes, links, anchors, canonicals, search metadata, sitemap, main-line labels and indexing verified',
 )

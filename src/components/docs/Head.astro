@@ -1,9 +1,13 @@
 ---
 import Head from '@astrojs/starlight/components/Head.astro';
+import { isMain, lineOf } from '../../lib/docs';
 const preview = import.meta.env.SITE_PREVIEW === 'true';
+// Main-line pages describe unreleased behaviour: never indexed, on any host.
+const line = lineOf(Astro.locals.starlightRoute.entry.id);
+const noindex = preview || (line && isMain(line));
 ---
 <Head />
-{preview && <meta name="robots" content="noindex, nofollow" />}
+{noindex && <meta name="robots" content="noindex, nofollow" />}
 <!-- The design language's faces, as on the rest of the site: JetBrains Mono is
      the voice, IBM Plex Sans carries long prose. -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />

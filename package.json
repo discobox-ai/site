@@ -10,6 +10,12 @@
     "check": "pnpm run generate && oxlint --type-aware && oxfmt --check && tsc --noEmit && astro check",
     "sync:assets": "node scripts/sync-assets.mjs",
     "import:docs": "node scripts/import-docs.mjs",
+    "docs:update": "node scripts/import-docs.mjs --update",
+    "docs:plan": "node scripts/docs-workflow.mjs plan",
+    "docs:patch": "node scripts/docs-workflow.mjs patch",
+    "docs:publish-check": "node scripts/docs-workflow.mjs publish-check",
+    "docs:push": "node scripts/docs-workflow.mjs push",
+    "docs:report": "node scripts/docs-workflow.mjs report",
     "check:docs": "node --test scripts/docs-check.test.mjs && node scripts/import-docs.mjs --check",
     "test:blog": "node --test scripts/blog-build.test.mjs",
     "test": "node --test scripts/*.test.mjs",
@@ -24,6 +30,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.5",
     "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
     "@astrojs/starlight": "^0.42.8",
     "astro": "^7.4.5"
   },
