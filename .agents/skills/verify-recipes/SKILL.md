@@ -30,3 +30,18 @@ Markdown and mobile navigation at 390px. Direct draft/future URLs must be
 404 and absent from listing, feed, sitemap and docs search. Remove the
 fixtures and rebuild before committing. `pnpm test:blog` supplies build-level
 publication regression coverage; browser observation is still required.
+
+For the docs-import workflow (`.github/workflows/docs-import.yml`), which can
+run only on GitHub, rehearse its jobs' scripts locally against a bare
+repository standing in for github.com: push a snapshot commit to
+`<tmp>/gh/discobox-ai/site.git` as `main`, clone it twice (import, publish),
+and in the import clone `git clone --depth 1 --branch <tag>` discobox into
+`upstream/` (not a local clone of a `--filter=blob:none` clone: it checks out
+dirty). Run `DOCS_TARGET=release DOCS_TAG=<tag> DOCS_CHECKOUT=upstream pnpm
+run docs:update`, then `docs:patch` with `DOCS_PATCH` outside the tree; in
+the publish clone `docs:publish-check` (DOCS_BASE, DOCS_COMMIT) and `docs:push`
+with `GITHUB_SERVER_URL=file://<tmp>/gh` and `GITHUB_API_URL` pointing at a
+small node HTTP mock answering `/users/<slug>%5Bbot%5D` and the issues routes
+(also how to drive `docs:report`). `docs:plan release` and `docs:plan main`
+read the real public discobox. Probe with a tampered patch, a moved `main`, a
+tag the checkout isn't at, and a release whose `docs/public` gained a page.

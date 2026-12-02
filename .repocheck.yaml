@@ -1,0 +1,8 @@
+waivers:
+  - rule: ci.no-setup
+    path: .github/workflows/docs-import.yml
+    reason: >-
+      The docs import job must run discobox's own Go program (go tool task
+      docs:check) at the imported commit, so it installs the Go that
+      discobox's go.mod names; the site's own jobs install only pnpm and node
+      (ADR 26-12-02-434).

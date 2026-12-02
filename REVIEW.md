@@ -43,11 +43,26 @@
 - Exercise shared navigation at 390px after adding a link. Keeping another
   link visible on mobile can push the wordmark and actions outside the viewport.
 - Before marking a docs line `stable` (or moving `currentStable`), search its
-  imported pages for prerelease or development wording. The status label comes
-  from the manifest, the prose from upstream at the pinned commit, and the hash
-  check cannot see the two disagree. The fix is upstream and a new import, never
-  an edit to the imported pages. v0.19.0 shipped with such wording
+  imported pages for prerelease or development wording. `pnpm check:docs`
+  fails a stable line on the phrases in `scripts/docs-manifest.mjs`, but a new
+  phrasing gets past it: add it there. The status label comes from the
+  manifest, the prose from upstream at the pinned commit, and the hash check
+  cannot see the two disagree. The fix is upstream and a new import, never an
+  edit to the imported pages. v0.19.0 shipped with such wording
   (discobox-ai/discobox#856).
+
+- In `.github/workflows/docs-import.yml`, only the `import` job runs discobox
+  code, and it holds `contents: read`, no secrets and no persisted
+  credential. The App token is minted in `publish`, after its own rebuild, and
+  `publish` checks out nothing from discobox. A change that gives `import`
+  more, runs upstream code in `publish`, or widens `checkPublishChange`'s
+  paths lets product code write `main` (ADR 26-12-02-434).
+
+- In `docs-import.yml`, the job that runs discobox code (`import`) writes no
+  Actions cache, and the job that mints the App token (`publish`) restores
+  none: both set `cache: false` on `pnpm/setup`. A pnpm store saved after
+  `docs:update` ran would land in `main`'s cache scope and be installed by the
+  next job that holds the write credential.
 
 - Snapshot symlinks with lstat/readlink when checking generated-file drift.
   Repostd requires `.claude/skills` to link to a directory; dereferencing it
