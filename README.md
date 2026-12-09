@@ -219,8 +219,8 @@ to be deleted in the dashboard.
 ## Versioned product documentation
 
 The public manual lives at `/docs/`, which redirects to the current stable
-line (`currentStable` in `src/data/docs-versions.json`), today v0.19 under
-`/docs/v0.19/`. `/docs/main/` is a snapshot of discobox's main branch: it is
+line (`currentStable` in `src/data/docs-versions.json`), today v0.20 under
+`/docs/v0.20/`. `/docs/main/` is a snapshot of discobox's main branch: it is
 labelled unreleased with its commit, never indexed, left out of the sitemap,
 and searched only when the reader picks its scope.
 The product repository owns the prose and generated CLI reference; edit links

@@ -86,3 +86,8 @@
   merge to `preview`, or merges into `prod`, describes a flow that no longer
   exists. Branch names also live in code, config comments and tests (the blog
   edit link, `wrangler.jsonc`, `ci.yml`), so grep for them, not only the prose.
+- A new release line copies the previous line's page mapping, so a page
+  upstream added since fails the import until a PR maps it. When a minor
+  release adds a docs page, add the line to the manifest by hand with the page
+  mapped (as `main` has it) and run `pnpm import:docs` at the release commit;
+  patching the previous line's mapping would break its own imports.
