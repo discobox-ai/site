@@ -1,6 +1,6 @@
 ---
 title: "Running boxes on boxd"
-editUrl: https://github.com/discobox-ai/discobox/edit/69e4b5e39becb9180d0e9667d2e961c95e1dbc9a/docs/public/boxd.md
+editUrl: https://github.com/discobox-ai/discobox/edit/6e0abb7279286bb089aba10caf06d73c4bd24676/docs/public/boxd.md
 ---
 
 [boxd](https://boxd.sh) runs Linux microVMs in the cloud. A `boxd` provider

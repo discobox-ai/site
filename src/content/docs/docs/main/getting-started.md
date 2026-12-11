@@ -1,6 +1,6 @@
 ---
 title: "Getting started"
-editUrl: https://github.com/discobox-ai/discobox/edit/69e4b5e39becb9180d0e9667d2e961c95e1dbc9a/docs/public/getting-started.md
+editUrl: https://github.com/discobox-ai/discobox/edit/6e0abb7279286bb089aba10caf06d73c4bd24676/docs/public/getting-started.md
 ---
 
 This manual describes the release the documentation site shows it for. The
@@ -122,8 +122,9 @@ Replace `TAG` with the tag of the release you meant to install, taken from
 GitHub rather than from the file you are checking, which could name any tag.
 The newest stable release's is
 `gh release view --repo discobox-ai/discobox --json tagName --jq .tagName`. A
-release republished by hand is signed from `main` rather than its tag: if its
-tag finds no attestation, check it with `--source-ref refs/heads/main`.
+release republished by hand is signed from its tag too. Before that, one was
+signed from `main`: if a release's tag finds no attestation, check it with
+`--source-ref refs/heads/main`.
 
 To check a binary you already have, such as one installed by Homebrew or an
 installer:

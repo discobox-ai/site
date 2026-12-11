@@ -1,6 +1,6 @@
 ---
 title: "Discobox main manual"
-editUrl: https://github.com/discobox-ai/discobox/edit/69e4b5e39becb9180d0e9667d2e961c95e1dbc9a/docs/public/index.md
+editUrl: https://github.com/discobox-ai/discobox/edit/6e0abb7279286bb089aba10caf06d73c4bd24676/docs/public/index.md
 ---
 
 Discobox is a harness runtime. Give it a harness, a source and a task. Discobox
