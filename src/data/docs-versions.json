@@ -163,7 +163,7 @@
       "version": "main",
       "tag": null,
       "branch": "main",
-      "commit": "755d412bc5d32ca69fd9e3335765bc091338536a",
+      "commit": "5ec87731fd143860bc170e61d66269d710036df4",
       "status": "prerelease",
       "generator": {
         "command": "go tool task docs:generate",
@@ -177,7 +177,7 @@
           "slug": "",
           "title": "Discobox main manual",
           "sourceHash": "5b1efcd50bad097c3212343b84fa8b9dfda914de257b02c803d9efa14bae6713",
-          "outputHash": "0191661bcadb7773cf6a5191aa359f6db9558031a27729eed615281e9dea0180"
+          "outputHash": "93d0e963fa56d81a730795d8fa445645cffb0310a04528f141c404449365e41e"
         },
         {
           "source": "docs/public/getting-started.md",
@@ -185,7 +185,7 @@
           "slug": "getting-started",
           "title": "Getting started",
           "sourceHash": "478105e8105fc379a365db3ca5e66370880589499e05359145f639ef218be7fb",
-          "outputHash": "260b9ac249e3d827b9067422db666d831a06d9a0f7f6ab9cb0675f77113b2708"
+          "outputHash": "e1f76f74628849ac839a25d4b6af99e1df6f8bafaca1373726c74e55810f5f7a"
         },
         {
           "source": "docs/public/repository-scripts.md",
@@ -193,15 +193,15 @@
           "slug": "repository-scripts",
           "title": "Repository startup scripts",
           "sourceHash": "9d7d11b9b5ce5033c27938514e163b4ec34badc9155c027153e62ee13a82029f",
-          "outputHash": "54ff0c9462c4235ede8ecb7bb30dbc72b7f76bb5be5c658ecac761e4da337bbc"
+          "outputHash": "ef1054c267c4f917854fd7c84aecf4640d9f6e23b08626c3f81d84c341c72b0b"
         },
         {
           "source": "docs/public/concepts.md",
           "output": "src/content/docs/docs/main/concepts.md",
           "slug": "concepts",
           "title": "Concepts",
-          "sourceHash": "ec03435e1f1da27f8a6616e78e1035084c69184c3d4169ed6fd739001c977730",
-          "outputHash": "86231c4ee9491d3395d7a883fedc4eefaed02db45dcaec91ec730265210dad38"
+          "sourceHash": "e45e57a692caf45013c9582dff7cabf7dd1c4845403c26adca03d51f311ef457",
+          "outputHash": "f983f52613d0a87a827f55091ab92749a3ecfdee536910b1d6fc096ea5400076"
         },
         {
           "source": "docs/public/boxd.md",
@@ -209,7 +209,7 @@
           "slug": "boxd",
           "title": "Running boxes on boxd",
           "sourceHash": "cf624e64726a5c156a01eef06bfeb757ba08f40166694e3a99aea12b64b72962",
-          "outputHash": "315ae3876696d0e72306cbb1ec79d125745483dbb6a647f175b6fd3a12558387"
+          "outputHash": "4d78713c2600037cad54c641f8885337445aa31ba69dbe9e79484a250a7725af"
         },
         {
           "source": "docs/public/console.md",
@@ -217,7 +217,7 @@
           "slug": "console",
           "title": "Console guide",
           "sourceHash": "1ae2ccd438b59ed32a96a8f3273db1bc92dec2c96c88f78ef6dd9cbd99e69c18",
-          "outputHash": "8fedfa9fe79389bd139e75cce9616438e9875b2ce972ead6060893039e97dd13"
+          "outputHash": "e433a906c9ebb3b7a625a4a38eb263c33292f440609e8d4a45a98a6fd7361006"
         },
         {
           "source": "docs/public/workload-identity.md",
@@ -225,15 +225,15 @@
           "slug": "workload-identity",
           "title": "Workload identity",
           "sourceHash": "21d3fddc6c356d5eb565af9b7639bec583a881f8798f1d729a5ae95119881054",
-          "outputHash": "0dc1bbac39d66ffe0b4a29b15967d1c2654e32acd94c515b385009df2e4f10d3"
+          "outputHash": "74e3aeacbff638bb7aa97b5a50a5ee7ce7328cb76870b68f02bd921f2a3cc414"
         },
         {
           "source": "docs/public/cli.md",
           "output": "src/content/docs/docs/main/cli.md",
           "slug": "cli",
           "title": "CLI reference",
-          "sourceHash": "05ee7a95c43a63068f1cf15506d9e96bfa664557629e6dc9e6f1451de8287508",
-          "outputHash": "ba75c388d4321e477d9b9d7078d0fdc04b5d3253bfccda5eb0d6f6f3599b213a"
+          "sourceHash": "5e5df2584231f50dbe7b01c492de7bffe467acd4cb2ac5a1b10c6acec626c369",
+          "outputHash": "67f09fd08c50b3c4af1131f720a73911c62f1d0f1820d5d686e582aa5877f802"
         }
       ],
       "attribution": [
