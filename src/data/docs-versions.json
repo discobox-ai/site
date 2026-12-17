@@ -163,7 +163,7 @@
       "version": "main",
       "tag": null,
       "branch": "main",
-      "commit": "5ec87731fd143860bc170e61d66269d710036df4",
+      "commit": "88007526803a7bd0a675054c1258cbff38893aa8",
       "status": "prerelease",
       "generator": {
         "command": "go tool task docs:generate",
@@ -177,7 +177,7 @@
           "slug": "",
           "title": "Discobox main manual",
           "sourceHash": "5b1efcd50bad097c3212343b84fa8b9dfda914de257b02c803d9efa14bae6713",
-          "outputHash": "93d0e963fa56d81a730795d8fa445645cffb0310a04528f141c404449365e41e"
+          "outputHash": "60e0b8f74529ef2a9b8e0988a801ca11851f1b18db126fcffd3988c7906fee2b"
         },
         {
           "source": "docs/public/getting-started.md",
@@ -185,7 +185,7 @@
           "slug": "getting-started",
           "title": "Getting started",
           "sourceHash": "478105e8105fc379a365db3ca5e66370880589499e05359145f639ef218be7fb",
-          "outputHash": "e1f76f74628849ac839a25d4b6af99e1df6f8bafaca1373726c74e55810f5f7a"
+          "outputHash": "163ec01239b17c4cbccde96e82397bce7afa54bb377679f3f51a04bc4a47e208"
         },
         {
           "source": "docs/public/repository-scripts.md",
@@ -193,7 +193,7 @@
           "slug": "repository-scripts",
           "title": "Repository startup scripts",
           "sourceHash": "9d7d11b9b5ce5033c27938514e163b4ec34badc9155c027153e62ee13a82029f",
-          "outputHash": "ef1054c267c4f917854fd7c84aecf4640d9f6e23b08626c3f81d84c341c72b0b"
+          "outputHash": "047c814fb2e08fc89901c725ce20806a1fd5530869a33117724291929d82e249"
         },
         {
           "source": "docs/public/concepts.md",
@@ -201,7 +201,7 @@
           "slug": "concepts",
           "title": "Concepts",
           "sourceHash": "e45e57a692caf45013c9582dff7cabf7dd1c4845403c26adca03d51f311ef457",
-          "outputHash": "f983f52613d0a87a827f55091ab92749a3ecfdee536910b1d6fc096ea5400076"
+          "outputHash": "ce5847b49e1e03fa01a435c224bbaea834694c9cb4ff5a9be66477242904c063"
         },
         {
           "source": "docs/public/boxd.md",
@@ -209,7 +209,7 @@
           "slug": "boxd",
           "title": "Running boxes on boxd",
           "sourceHash": "cf624e64726a5c156a01eef06bfeb757ba08f40166694e3a99aea12b64b72962",
-          "outputHash": "4d78713c2600037cad54c641f8885337445aa31ba69dbe9e79484a250a7725af"
+          "outputHash": "703edb3a72261fbc6b109dfbdd64abfec2a21eb7fcf27427b17d00cf6a531402"
         },
         {
           "source": "docs/public/console.md",
@@ -217,7 +217,7 @@
           "slug": "console",
           "title": "Console guide",
           "sourceHash": "1ae2ccd438b59ed32a96a8f3273db1bc92dec2c96c88f78ef6dd9cbd99e69c18",
-          "outputHash": "e433a906c9ebb3b7a625a4a38eb263c33292f440609e8d4a45a98a6fd7361006"
+          "outputHash": "03d5019a01cd766ecf555fc83fee8ee55faff3d87d62b61938015b7ae2781774"
         },
         {
           "source": "docs/public/workload-identity.md",
@@ -225,15 +225,15 @@
           "slug": "workload-identity",
           "title": "Workload identity",
           "sourceHash": "21d3fddc6c356d5eb565af9b7639bec583a881f8798f1d729a5ae95119881054",
-          "outputHash": "74e3aeacbff638bb7aa97b5a50a5ee7ce7328cb76870b68f02bd921f2a3cc414"
+          "outputHash": "dce3cf5c659b89490b1e31930d78dd7348c2dcf30745f1d6c59e80732c6f73da"
         },
         {
           "source": "docs/public/cli.md",
           "output": "src/content/docs/docs/main/cli.md",
           "slug": "cli",
           "title": "CLI reference",
-          "sourceHash": "5e5df2584231f50dbe7b01c492de7bffe467acd4cb2ac5a1b10c6acec626c369",
-          "outputHash": "67f09fd08c50b3c4af1131f720a73911c62f1d0f1820d5d686e582aa5877f802"
+          "sourceHash": "7c985477a79e4db82e6fd653995456e9ab004dd8f6e8d2f353898330c29b294c",
+          "outputHash": "e8e4349174cc275b151e15a61267deb0fa2bdce834a5be9951f947d4520f9064"
         }
       ],
       "attribution": [
