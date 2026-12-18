@@ -1,7 +1,10 @@
 ---
 title: "Workload identity"
-editUrl: https://github.com/discobox-ai/discobox/edit/88007526803a7bd0a675054c1258cbff38893aa8/docs/public/workload-identity.md
+editUrl: https://github.com/discobox-ai/discobox/edit/88ece21c3a709a83a5fc9f67240c089f22f1aacd/docs/public/workload-identity.md
 ---
+
+This page covers CI jobs and other services. For people, see
+[Sharing a server](/docs/main/people/).
 
 An external workload can use a signed OIDC token to call the Discobox API in
 one project. An operator enrolls the issuer and adds a rule that matches

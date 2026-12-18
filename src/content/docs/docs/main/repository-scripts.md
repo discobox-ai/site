@@ -1,6 +1,6 @@
 ---
 title: "Repository startup scripts"
-editUrl: https://github.com/discobox-ai/discobox/edit/88007526803a7bd0a675054c1258cbff38893aa8/docs/public/repository-scripts.md
+editUrl: https://github.com/discobox-ai/discobox/edit/88ece21c3a709a83a5fc9f67240c089f22f1aacd/docs/public/repository-scripts.md
 ---
 
 On Linux boxes, a repository may provide an executable

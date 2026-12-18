@@ -1,6 +1,6 @@
 ---
 title: "Discobox main manual"
-editUrl: https://github.com/discobox-ai/discobox/edit/88007526803a7bd0a675054c1258cbff38893aa8/docs/public/index.md
+editUrl: https://github.com/discobox-ai/discobox/edit/88ece21c3a709a83a5fc9f67240c089f22f1aacd/docs/public/index.md
 ---
 
 Discobox is a harness runtime. Give it a harness, a source and a task. Discobox
@@ -20,6 +20,8 @@ run your process as a software factory. You collect the work through Git.
 - [Running boxes on boxd](/docs/main/boxd/): set up a boxd provider, and what its key
   can reach.
 - [Console guide](/docs/main/console/): workflows, navigation and keybindings.
+- [Sharing a server](/docs/main/people/): sign people in through an identity provider,
+  and give each a role in a project.
 - [Workload identity](/docs/main/workload-identity/) covers OpenID Connect for CI and other external workloads.
 - [CLI reference](/docs/main/cli/): generated public commands and flags.
 
