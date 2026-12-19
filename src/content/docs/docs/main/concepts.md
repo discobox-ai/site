@@ -1,6 +1,6 @@
 ---
 title: "Concepts"
-editUrl: https://github.com/discobox-ai/discobox/edit/88ece21c3a709a83a5fc9f67240c089f22f1aacd/docs/public/concepts.md
+editUrl: https://github.com/discobox-ai/discobox/edit/ac7c458e4225fb6233effe40d5581cb1c3fee377/docs/public/concepts.md
 ---
 
 ## Boxes and sources
