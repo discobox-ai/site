@@ -1,6 +1,6 @@
 ---
 title: "Sharing a server"
-editUrl: https://github.com/discobox-ai/discobox/edit/b6d37b9719263dc540f853cce13bebced98c3deb/docs/public/people.md
+editUrl: https://github.com/discobox-ai/discobox/edit/c44b79b73731b876d644bd8007b294de48ad8fcc/docs/public/people.md
 ---
 
 A team can share one Discobox server. Each person signs in with the company's
