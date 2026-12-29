@@ -1,6 +1,6 @@
 ---
 title: "Console guide"
-editUrl: https://github.com/discobox-ai/discobox/edit/c44b79b73731b876d644bd8007b294de48ad8fcc/docs/public/console.md
+editUrl: https://github.com/discobox-ai/discobox/edit/8d86080e4fb8d29766d0ef7b878b64ebc387bca8/docs/public/console.md
 ---
 
 Open the console with `discobox console`, or its alias `c`. `discobox
@@ -39,7 +39,6 @@ new task. The console remembers your filters and unfinished prompts.
 | L | Protect the box, or unprotect it when it is protected. Archive and purge are refused for a protected box until a person unprotects it |
 | A | Show or hide archived boxes |
 | u / R | Upgrade / repair in place |
-| H | Review harness settings and login changes |
 | . | Open all available actions |
 | r | Refresh |
 | Esc | Return to the prompt |

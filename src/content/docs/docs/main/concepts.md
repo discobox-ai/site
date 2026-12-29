@@ -1,6 +1,6 @@
 ---
 title: "Concepts"
-editUrl: https://github.com/discobox-ai/discobox/edit/c44b79b73731b876d644bd8007b294de48ad8fcc/docs/public/concepts.md
+editUrl: https://github.com/discobox-ai/discobox/edit/8d86080e4fb8d29766d0ef7b878b64ebc387bca8/docs/public/concepts.md
 ---
 
 ## Boxes and sources
@@ -45,9 +45,11 @@ omp, pi and a shell. `discobox configure` opens the harnesses screen, where you
 review settings and logins. `discobox run -H HARNESS` selects one for a task.
 
 Discobox applies a harness's saved configuration when it provisions a box.
-Changes you make to a harness in one box are saved back as shared harness
-settings only after you review them. The console's `H` action opens that
-review. Inspect its changes before you save.
+Changes you make to a harness's settings inside a box stay in that box. A login
+you make there reaches no other box. To give every box on a harness the same
+login, sign in to the harness itself, with **l** on the harnesses screen or with
+`discobox admin harness login HARNESS`. Creating a box on a harness that is not
+signed in offers this sign-in first.
 
 ## Skills
 
