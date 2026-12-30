@@ -60,7 +60,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/repocheck
         with:
-          version: 03b594feef8f250c4ba27a5457719067a3d336e8
+          version: v0.0.0-20261230185800-e0e7003ea274
 
   build:
     runs-on: depot-ubuntu-24.04-4

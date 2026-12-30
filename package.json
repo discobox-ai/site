@@ -23,7 +23,7 @@
     "generate": "astro sync",
     "verify": "node scripts/verify.mjs",
     "ci": "pnpm run verify && pnpm run check && pnpm run test",
-    "check:repo": "env GOTOOLCHAIN=auto GOPROXY=direct go run github.com/discobox-ai/repostd/cmd/repocheck@03b594feef8f250c4ba27a5457719067a3d336e8",
+    "check:repo": "env GOTOOLCHAIN=auto GOPROXY=direct go run github.com/discobox-ai/repostd/cmd/repocheck@v0.0.0-20261230185800-e0e7003ea274",
     "test:docs-header": "node scripts/check-docs-header.mjs",
     "test:docs-header:install": "playwright-core install --with-deps --only-shell chromium"
   },
