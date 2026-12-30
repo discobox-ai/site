@@ -163,7 +163,7 @@
       "version": "main",
       "tag": null,
       "branch": "main",
-      "commit": "8d86080e4fb8d29766d0ef7b878b64ebc387bca8",
+      "commit": "0fed8a345bdee09f83bd48571752e8dacacec10e",
       "status": "prerelease",
       "generator": {
         "command": "go tool task docs:generate",
@@ -177,7 +177,7 @@
           "slug": "",
           "title": "Discobox main manual",
           "sourceHash": "20661d8c0bcc772c8160c9d38796a4d83545689ad6692b447050ded2eea5f087",
-          "outputHash": "6c9f39a7d5a4097aa2401e3f54ac9141700479b467247df2db1a9bbde5fc821e"
+          "outputHash": "4993e69ca085988c9f22d19fe88662c0387b5fa2d2c423cbcfc624d91e793281"
         },
         {
           "source": "docs/public/getting-started.md",
@@ -185,7 +185,7 @@
           "slug": "getting-started",
           "title": "Getting started",
           "sourceHash": "ef8a93166fafc725690cb29f292d4e91fdd3a6d22e50e84766e50c01bc207458",
-          "outputHash": "eeee6550512768e677e34dfd64c5ea2293273c273b180a671f8572e67fca286a"
+          "outputHash": "83b77af58618212b35533685ac2e9f93647f70653a53b2e0c555db20625c421f"
         },
         {
           "source": "docs/public/repository-scripts.md",
@@ -193,23 +193,23 @@
           "slug": "repository-scripts",
           "title": "Repository startup scripts",
           "sourceHash": "9d7d11b9b5ce5033c27938514e163b4ec34badc9155c027153e62ee13a82029f",
-          "outputHash": "e86b94406a5701c8c6eec3c6a559307b368481837f4620296197f4432f3646eb"
+          "outputHash": "9464c11a564c19bf9c20ce58104cc246c58e64151cda1c7597a462684c5c0a2d"
         },
         {
           "source": "docs/public/concepts.md",
           "output": "src/content/docs/docs/main/concepts.md",
           "slug": "concepts",
           "title": "Concepts",
-          "sourceHash": "cff2745bcebea9d91aee4a46a3a0e20a2b636b3171c3e3bea7af77a8ed304793",
-          "outputHash": "b41947571515a29586c3ed723cf31b434977b19c1b198d95e58df3dbd9a41660"
+          "sourceHash": "f066e70a1abce7a42a8246a24df09908d21ec7e2e159f6997142e22a15d9c485",
+          "outputHash": "86159d6561a86d69f22a3bf82754135ca027d8734365e1acb4003e0b85be3a24"
         },
         {
           "source": "docs/public/boxd.md",
           "output": "src/content/docs/docs/main/boxd.md",
           "slug": "boxd",
           "title": "Running boxes on boxd",
-          "sourceHash": "4e1dc6834d5a55bf27dbdc591f12fbb7ec518162bc33b6ec74f0ded4e592bffb",
-          "outputHash": "f48d0a74a4d57c179c6c9e09e31c8816799ab8b690f6e64a07b4d103d4509b5c"
+          "sourceHash": "c72320a1395f50eb58cd841ea6cd1eeb5533ae7f45dfb63fde467b004a9d3f0f",
+          "outputHash": "3b9fbf0bddb1038c62f5d9562d3cea61a3ce3980c2dc397ae22942a5ed531306"
         },
         {
           "source": "docs/public/console.md",
@@ -217,7 +217,7 @@
           "slug": "console",
           "title": "Console guide",
           "sourceHash": "ab7f510b840820c7f350aebc548ac6aa16fe639e56a2b07b3f450b9901494b7e",
-          "outputHash": "08e44127ad8537350d94c89d774e9bf7810b136a62907fcc56595444c5cc162e"
+          "outputHash": "58fa745604dbfab93444fe13f247c37235f608ec071b2b82721e40aa07dbd3f5"
         },
         {
           "source": "docs/public/people.md",
@@ -225,7 +225,7 @@
           "slug": "people",
           "title": "Sharing a server",
           "sourceHash": "18997336c57b070aac30cac1d8f2b50dc7e2adb315fcc46a76ee0a2a12f60624",
-          "outputHash": "9d6156cbdd9eda1927af63ea2fe28e716277ddef36bf2f2d1386a411a2866b47"
+          "outputHash": "bcda5515b91df424482ea5a8a659114c74a30562d23d90ccaf28cd9f6e5749d8"
         },
         {
           "source": "docs/public/workload-identity.md",
@@ -233,7 +233,7 @@
           "slug": "workload-identity",
           "title": "Workload identity",
           "sourceHash": "e8ea3f9a6e25c9a1fd786b6f27d9f5f113b89f97dac254687e7186c13505dd17",
-          "outputHash": "25f6c8880ba188df84cbb97a63e9952dd1344823e73369125f90aba1f0b455ff"
+          "outputHash": "cdfd36cebb8c8d0bd5316de49e991f4fdb4bf755620eab6e34dfa157ed0cc771"
         },
         {
           "source": "docs/public/cli.md",
@@ -241,7 +241,7 @@
           "slug": "cli",
           "title": "CLI reference",
           "sourceHash": "96dd87cf28b3d645a1ff21fb53365b3bcb0e10bb4f6a146edeb845fe8f28a1cb",
-          "outputHash": "204ea4af6b73aa54925cfa4777b9e9c29b7e759d75e282b1d13f45768cd35526"
+          "outputHash": "5acdddeaff7d78c01a1730ee7a228220f5166f88469a2745e935f5a2b83ee574"
         }
       ],
       "attribution": [

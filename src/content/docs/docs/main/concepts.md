@@ -1,6 +1,6 @@
 ---
 title: "Concepts"
-editUrl: https://github.com/discobox-ai/discobox/edit/8d86080e4fb8d29766d0ef7b878b64ebc387bca8/docs/public/concepts.md
+editUrl: https://github.com/discobox-ai/discobox/edit/0fed8a345bdee09f83bd48571752e8dacacec10e/docs/public/concepts.md
 ---
 
 ## Boxes and sources
@@ -156,9 +156,11 @@ nothing, and calls the provider's service with the key. It answers one of:
 - `unreachable`: nothing answered. Fix the server's network or proxy.
 
 A provider's key never goes on a pool's machine. Where the driver allows it,
-as boxd does, a pool's machine authenticates as itself. Otherwise it uses a
-key the driver issues to the pool. Discobox refuses a pool on a driver that
-does neither. [Running boxes on boxd](/docs/main/boxd/) sets up a `boxd` provider step
+as boxd does with a member key, a pool's machine authenticates as itself.
+Otherwise it uses a key the driver issues to the pool, or holds a stand-in
+that the pool's proxy swaps for the provider's key, as boxd does with an org
+key and archil does. Discobox refuses a pool on a driver that offers none of
+the three. [Running boxes on boxd](/docs/main/boxd/) sets up a `boxd` provider step
 by step. It also says what the key and the pool machines can reach, and how
 to rotate or remove the key.
 
