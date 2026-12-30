@@ -11,7 +11,8 @@ export default defineConfig({
   sortPackageJson: false,
   ignorePatterns: [
     // Written, and formatted, by the tools that own them: pnpm's lockfile,
-    // repocheck's managed skill, and the ADR index repocheck generates.
+    // repocheck's managed skill, and the ADR README repocheck sync rewrites
+    // while it still holds the index it once generated.
     'pnpm-lock.yaml',
     '.agents/skills/repostd/',
     'docs/adr/README.md',
