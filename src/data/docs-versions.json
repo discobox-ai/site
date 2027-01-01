@@ -163,7 +163,7 @@
       "version": "main",
       "tag": null,
       "branch": "main",
-      "commit": "0fed8a345bdee09f83bd48571752e8dacacec10e",
+      "commit": "0e9322c8900a3188fe033c67e1284666b484140e",
       "status": "prerelease",
       "generator": {
         "command": "go tool task docs:generate",
@@ -177,7 +177,7 @@
           "slug": "",
           "title": "Discobox main manual",
           "sourceHash": "20661d8c0bcc772c8160c9d38796a4d83545689ad6692b447050ded2eea5f087",
-          "outputHash": "4993e69ca085988c9f22d19fe88662c0387b5fa2d2c423cbcfc624d91e793281"
+          "outputHash": "1f2f854ff25cbfabfe534a9bf71145bbe570caf203119203c56bdb815fc7f406"
         },
         {
           "source": "docs/public/getting-started.md",
@@ -185,7 +185,7 @@
           "slug": "getting-started",
           "title": "Getting started",
           "sourceHash": "ef8a93166fafc725690cb29f292d4e91fdd3a6d22e50e84766e50c01bc207458",
-          "outputHash": "83b77af58618212b35533685ac2e9f93647f70653a53b2e0c555db20625c421f"
+          "outputHash": "1c6493b11541255299328c2c344637880daf1f0d0e23d604bfbb9009c19ee903"
         },
         {
           "source": "docs/public/repository-scripts.md",
@@ -193,7 +193,7 @@
           "slug": "repository-scripts",
           "title": "Repository startup scripts",
           "sourceHash": "9d7d11b9b5ce5033c27938514e163b4ec34badc9155c027153e62ee13a82029f",
-          "outputHash": "9464c11a564c19bf9c20ce58104cc246c58e64151cda1c7597a462684c5c0a2d"
+          "outputHash": "045d37b3867fcf4a763fd7cee8fca458b16eef804b8ee3be249a2f9e06ab720c"
         },
         {
           "source": "docs/public/concepts.md",
@@ -201,7 +201,7 @@
           "slug": "concepts",
           "title": "Concepts",
           "sourceHash": "f066e70a1abce7a42a8246a24df09908d21ec7e2e159f6997142e22a15d9c485",
-          "outputHash": "86159d6561a86d69f22a3bf82754135ca027d8734365e1acb4003e0b85be3a24"
+          "outputHash": "d9bdfc7490ecfa86e2af7135133746bf0423747cdebf691919288c304ccac014"
         },
         {
           "source": "docs/public/boxd.md",
@@ -209,7 +209,7 @@
           "slug": "boxd",
           "title": "Running boxes on boxd",
           "sourceHash": "c72320a1395f50eb58cd841ea6cd1eeb5533ae7f45dfb63fde467b004a9d3f0f",
-          "outputHash": "3b9fbf0bddb1038c62f5d9562d3cea61a3ce3980c2dc397ae22942a5ed531306"
+          "outputHash": "959d73a4dc66552d3af99861c0018ea3f2c325e9acddfb2a321db6c465486e61"
         },
         {
           "source": "docs/public/console.md",
@@ -217,7 +217,7 @@
           "slug": "console",
           "title": "Console guide",
           "sourceHash": "ab7f510b840820c7f350aebc548ac6aa16fe639e56a2b07b3f450b9901494b7e",
-          "outputHash": "58fa745604dbfab93444fe13f247c37235f608ec071b2b82721e40aa07dbd3f5"
+          "outputHash": "b5726c9892a20873ccbcd457a6dec3d8171503c07094a91fae26ac593fc7570e"
         },
         {
           "source": "docs/public/people.md",
@@ -225,7 +225,7 @@
           "slug": "people",
           "title": "Sharing a server",
           "sourceHash": "18997336c57b070aac30cac1d8f2b50dc7e2adb315fcc46a76ee0a2a12f60624",
-          "outputHash": "bcda5515b91df424482ea5a8a659114c74a30562d23d90ccaf28cd9f6e5749d8"
+          "outputHash": "5d29d47144fc65bc9860808a8d29d292cc483ccc9634454eace6850cbe3b3caa"
         },
         {
           "source": "docs/public/workload-identity.md",
@@ -233,15 +233,15 @@
           "slug": "workload-identity",
           "title": "Workload identity",
           "sourceHash": "e8ea3f9a6e25c9a1fd786b6f27d9f5f113b89f97dac254687e7186c13505dd17",
-          "outputHash": "cdfd36cebb8c8d0bd5316de49e991f4fdb4bf755620eab6e34dfa157ed0cc771"
+          "outputHash": "f10a82aecb98c7a020d9b11a391fa63e375e8cf9e31dfcc4ed83858a0327e0f0"
         },
         {
           "source": "docs/public/cli.md",
           "output": "src/content/docs/docs/main/cli.md",
           "slug": "cli",
           "title": "CLI reference",
-          "sourceHash": "96dd87cf28b3d645a1ff21fb53365b3bcb0e10bb4f6a146edeb845fe8f28a1cb",
-          "outputHash": "5acdddeaff7d78c01a1730ee7a228220f5166f88469a2745e935f5a2b83ee574"
+          "sourceHash": "5acafa5bd75c092ba99560f218970a73bd457e84a841b0fc7abd5e9cf249301e",
+          "outputHash": "430ba7814c174407c06322f92308500a1afdfc1225b102e89e68014552d0d7e1"
         }
       ],
       "attribution": [
