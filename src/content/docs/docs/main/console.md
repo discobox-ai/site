@@ -1,6 +1,6 @@
 ---
 title: "Console guide"
-editUrl: https://github.com/discobox-ai/discobox/edit/0e9322c8900a3188fe033c67e1284666b484140e/docs/public/console.md
+editUrl: https://github.com/discobox-ai/discobox/edit/0e17f37db29474fb4ea41aea6a3b4e222cddb5e6/docs/public/console.md
 ---
 
 Open the console with `discobox console`, or its alias `c`. `discobox

@@ -1,6 +1,6 @@
 ---
 title: "Concepts"
-editUrl: https://github.com/discobox-ai/discobox/edit/0e9322c8900a3188fe033c67e1284666b484140e/docs/public/concepts.md
+editUrl: https://github.com/discobox-ai/discobox/edit/0e17f37db29474fb4ea41aea6a3b4e222cddb5e6/docs/public/concepts.md
 ---
 
 ## Boxes and sources
@@ -198,7 +198,9 @@ leases count as activity. A server running in the background is not enough,
 on its own, to keep a box awake. The pool sets the idle timeout.
 A box that stopped itself says why in `discobox ls`: `stopped (idle)`,
 `paused (asleep)` after an agent put it to sleep, or `stopped (shell exited)`;
-`discobox events` says `why=idle`, `why=sleep` or `why=exit`. A plain
+`discobox events` says `why=idle`, `why=sleep` or `why=exit`. A box the
+server will start again says when, by the server's clock: `paused (asleep,
+wakes in 2m)`, or `wake due` while its start is not sent yet. A plain
 `stopped` was stopped by a person, or went down some other way.
 
 When a local pool VM stops answering (a host short of memory can stall it),

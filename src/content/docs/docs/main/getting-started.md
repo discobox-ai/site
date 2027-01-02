@@ -1,6 +1,6 @@
 ---
 title: "Getting started"
-editUrl: https://github.com/discobox-ai/discobox/edit/0e9322c8900a3188fe033c67e1284666b484140e/docs/public/getting-started.md
+editUrl: https://github.com/discobox-ai/discobox/edit/0e17f37db29474fb4ea41aea6a3b4e222cddb5e6/docs/public/getting-started.md
 ---
 
 This manual describes the release the documentation site shows it for. The
